@@ -4,15 +4,29 @@
  * @FilePath:
  */
 #include "http-server.h"
-#include "../motor/motor.h"
 #include "esp_timer.h"
 #include "esp_camera.h"
 #include "img_converters.h"
 #include "camera-index.h"
 #include <Arduino.h>
 
+// Serial command bytes must match the motor controller protocol.
+enum MotorCommand : uint8_t
+{
+    Forward = 92,
+    Backward = 163,
+    Turn_Left = 149,
+    Turn_Right = 106,
+    Top_Left = 20,
+    Bottom_Left = 129,
+    Top_Right = 72,
+    Bottom_Right = 34,
+    Stop = 0,
+    Clockwise = 83
+};
+
 extern int gpLed;
-extern String WiFiAddr;c:\Users\yuriy.voytas\Documents\Arduino\car\6.1_ESP32_Car\esp_http_server.h
+extern String WiFiAddr;
 byte txdata[3] = {0xA5, 0, 0x5A};
                         
 const int Moedl1        = 25;                               

@@ -13,7 +13,7 @@ void setup() {
     setupUltrasonicSensor();
     setupMotors();
     giroscope.setup();
-}
+} 
 
 void loop() {
     // to keep this file klean, 

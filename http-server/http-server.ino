@@ -15,55 +15,52 @@
 #include <WiFi.h>
 
 // Select camera model
-//#define CAMERA_MODEL_WROVER_KIT
-//#define CAMERA_MODEL_M5STACK_PSRAM
+// #define CAMERA_MODEL_WROVER_KIT
+// #define CAMERA_MODEL_M5STACK_PSRAM
 #define CAMERA_MODEL_AI_THINKER
 
 const char *ssid = "TP-Link_0D14";
 const char *password = "35429012";
 
-// const char *ssid = "SoftServe-Guest";
-// const char *password = "Welcome!";
-
 #if defined(CAMERA_MODEL_WROVER_KIT)
 
-#define PWDN_GPIO_NUM  -1
+#define PWDN_GPIO_NUM -1
 #define RESET_GPIO_NUM -1
-#define XCLK_GPIO_NUM  21
-#define SIOD_GPIO_NUM  26
-#define SIOC_GPIO_NUM  27
+#define XCLK_GPIO_NUM 21
+#define SIOD_GPIO_NUM 26
+#define SIOC_GPIO_NUM 27
 
-#define Y9_GPIO_NUM    35
-#define Y8_GPIO_NUM    34
-#define Y7_GPIO_NUM    39
-#define Y6_GPIO_NUM    36
-#define Y5_GPIO_NUM    19
-#define Y4_GPIO_NUM    18
-#define Y3_GPIO_NUM     5
-#define Y2_GPIO_NUM     4
+#define Y9_GPIO_NUM 35
+#define Y8_GPIO_NUM 34
+#define Y7_GPIO_NUM 39
+#define Y6_GPIO_NUM 36
+#define Y5_GPIO_NUM 19
+#define Y4_GPIO_NUM 18
+#define Y3_GPIO_NUM 5
+#define Y2_GPIO_NUM 4
 #define VSYNC_GPIO_NUM 25
-#define HREF_GPIO_NUM  23
-#define PCLK_GPIO_NUM  22
+#define HREF_GPIO_NUM 23
+#define PCLK_GPIO_NUM 22
 
 #elif defined(CAMERA_MODEL_AI_THINKER)
 
-#define PWDN_GPIO_NUM  32
+#define PWDN_GPIO_NUM 32
 #define RESET_GPIO_NUM -1
-#define XCLK_GPIO_NUM   0
-#define SIOD_GPIO_NUM  26
-#define SIOC_GPIO_NUM  27
+#define XCLK_GPIO_NUM 0
+#define SIOD_GPIO_NUM 26
+#define SIOC_GPIO_NUM 27
 
-#define Y9_GPIO_NUM    35
-#define Y8_GPIO_NUM    34
-#define Y7_GPIO_NUM    39
-#define Y6_GPIO_NUM    36
-#define Y5_GPIO_NUM    21
-#define Y4_GPIO_NUM    19
-#define Y3_GPIO_NUM    18
-#define Y2_GPIO_NUM     5
+#define Y9_GPIO_NUM 35
+#define Y8_GPIO_NUM 34
+#define Y7_GPIO_NUM 39
+#define Y6_GPIO_NUM 36
+#define Y5_GPIO_NUM 21
+#define Y4_GPIO_NUM 19
+#define Y3_GPIO_NUM 18
+#define Y2_GPIO_NUM 5
 #define VSYNC_GPIO_NUM 25
-#define HREF_GPIO_NUM  23
-#define PCLK_GPIO_NUM  22
+#define HREF_GPIO_NUM 23
+#define PCLK_GPIO_NUM 22
 
 #else
 #error "Camera model not selected"
@@ -90,10 +87,10 @@ struct FrameSizeCandidate
 };
 
 static const FrameSizeCandidate CAMERA_FORMATS[] =
-{
-    {FRAMESIZE_QVGA,  "QVGA",  320, 240}, // old camera modules
-    {FRAMESIZE_HQVGA, "HQVGA", 240, 176}, // new camera module
-    {FRAMESIZE_QQVGA, "QQVGA", 160, 120}  // fallback
+    {
+        {FRAMESIZE_QVGA, "QVGA", 320, 240},   // old camera modules
+        {FRAMESIZE_HQVGA, "HQVGA", 240, 176}, // new camera module
+        {FRAMESIZE_QQVGA, "QQVGA", 160, 120}  // fallback
 };
 
 static camera_config_t makeCameraConfig(framesize_t frameSize)
@@ -132,7 +129,7 @@ static camera_config_t makeCameraConfig(framesize_t frameSize)
 
     config.xclk_freq_hz = 20000000;
     config.pixel_format = PIXFORMAT_RGB565;
-		//config.pixel_format = PIXFORMAT_JPEG;
+    // config.pixel_format = PIXFORMAT_JPEG;
     config.frame_size = frameSize;
 
     // jpeg_quality is ignored for RGB565, but initialize it anyway.
@@ -141,8 +138,8 @@ static camera_config_t makeCameraConfig(framesize_t frameSize)
 
     config.grab_mode = CAMERA_GRAB_WHEN_EMPTY;
     config.fb_location = psramFound()
-        ? CAMERA_FB_IN_PSRAM
-        : CAMERA_FB_IN_DRAM;
+                             ? CAMERA_FB_IN_PSRAM
+                             : CAMERA_FB_IN_DRAM;
 
     return config;
 }
@@ -184,8 +181,7 @@ static bool captureTestFrame(const FrameSizeCandidate &candidate)
             static_cast<unsigned>(fb->width),
             static_cast<unsigned>(fb->height),
             static_cast<unsigned>(fb->len),
-            static_cast<int>(fb->format)
-        );
+            static_cast<int>(fb->format));
     }
     else
     {
@@ -211,8 +207,7 @@ static bool initCameraAutomatically()
             "\nInitializing camera in %s RGB565 mode (%u x %u)...\n",
             candidate.name,
             candidate.width,
-            candidate.height
-        );
+            candidate.height);
 
         camera_config_t config = makeCameraConfig(candidate.frameSize);
 
@@ -223,8 +218,7 @@ static bool initCameraAutomatically()
             Serial.printf(
                 "%s initialization failed: 0x%x\n",
                 candidate.name,
-                static_cast<unsigned>(err)
-            );
+                static_cast<unsigned>(err));
 
             // Safe even if initialization was only partially completed.
             esp_camera_deinit();
@@ -238,8 +232,7 @@ static bool initCameraAutomatically()
                 "\nSelected camera mode: %s, actual %u x %u\n",
                 candidate.name,
                 static_cast<unsigned>(gCameraWidth),
-                static_cast<unsigned>(gCameraHeight)
-            );
+                static_cast<unsigned>(gCameraHeight));
 
             /*
              * Do not call sensor->set_framesize() here for RGB565.
@@ -275,8 +268,6 @@ void setup()
         Serial.println("Camera startup stopped.");
         return;
     }
-
-
 
     WiFi.mode(WIFI_STA);
     WiFi.begin(ssid, password);
