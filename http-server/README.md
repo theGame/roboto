@@ -8,14 +8,14 @@ The HTTP server and camera files in this folder were added and tested with the A
 2. It tries RGB565 camera modes in order: QVGA (320 x 240), HQVGA (240 x 176), then QQVGA (160 x 120). Each mode is initialized and tested by capturing a frame; the first valid frame size is selected.
 3. The ESP32 connects to the configured Wi-Fi network and prints its IP address to the serial console.
 4. `http-server.cpp` starts an HTTP control server on port 80 and a camera stream server on port 81. Open the printed IP address in a browser to view the control page; the stream is served at `/stream` on port 81.
-5. Browser control requests call the registered handlers. Movement and mode handlers send a three-byte command over `Serial`; the motor controller on the other end must use the matching protocol. The LED handlers control the ESP32 LED directly.
+5. Browser control requests call the registered handlers. Movement and mode handlers send a three-byte command over `Serial`; the protocol is defined in `motor_commands.h` and shared with the motor controller. The LED handlers control the ESP32 LED directly.
 
 The web interface includes directional controls, stop, LED controls, four operating modes, and left/right motor controls. The server also provides camera capture, stream, status, and camera-setting endpoints.
 
 ## Files in this folder
 
 - `esp32-car.ino` is the ESP32 sketch entry point. It configures the camera model and pin mapping, selects a working frame size, connects to Wi-Fi, and starts the server. Update the Wi-Fi credentials in this sketch for the network being used.
-- `http-server.cpp` implements the browser page, camera stream and capture handlers, camera status and setting handlers, and the robot/LED control endpoints. Movement commands are sent using the protocol defined by the motor controller code in the parent `motor` folder.
+- `http-server.cpp` implements the browser page, camera stream and capture handlers, camera status and setting handlers, and the robot/LED control endpoints. The adjacent `motor_commands.h` defines the movement protocol and is also used by the motor controller.
 - `http-server.h` contains the HTTP server API declarations and configuration types used by `http-server.cpp`.
 - `camera-index.h` contains a gzip-compressed HTML page asset for the camera interface.
 - `.vscode/c_cpp_properties.json` configures C/C++ IntelliSense. Its current paths and definitions target Arduino Uno/AVR, so it needs to be updated for the ESP32 board and the installed ESP32 core before it can accurately provide ESP32 IntelliSense.

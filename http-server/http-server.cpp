@@ -9,21 +9,7 @@
 #include "img_converters.h"
 #include "camera-index.h"
 #include <Arduino.h>
-
-// Serial command bytes must match the motor controller protocol.
-enum MotorCommand : uint8_t
-{
-    Forward = 92,
-    Backward = 163,
-    Turn_Left = 149,
-    Turn_Right = 106,
-    Top_Left = 20,
-    Bottom_Left = 129,
-    Top_Right = 72,
-    Bottom_Right = 34,
-    Stop = 0,
-    Clockwise = 83
-};
+#include "motor_commands.h"
 
 extern int gpLed;
 extern String WiFiAddr;
@@ -480,7 +466,7 @@ static esp_err_t index_handler(httpd_req_t *req)
 /* URI 处理函数*/
 static esp_err_t go_handler(httpd_req_t *req)
 {
-    txdata[1] = Forward;
+    txdata[1] = MotorCommands::Forward;
     Serial.write(txdata, 3);
     Serial.println("Go");
     httpd_resp_set_type(req, "text/html");
@@ -488,7 +474,7 @@ static esp_err_t go_handler(httpd_req_t *req)
 }
 static esp_err_t back_handler(httpd_req_t *req)
 {
-    txdata[1] = Backward;
+    txdata[1] = MotorCommands::Backward;
     Serial.write(txdata, 3);
     Serial.println("Back");
     httpd_resp_set_type(req, "text/html");
@@ -496,7 +482,7 @@ static esp_err_t back_handler(httpd_req_t *req)
 }
 static esp_err_t left_handler(httpd_req_t *req)
 {
-    txdata[1] = Turn_Left;
+    txdata[1] = MotorCommands::Turn_Left;
     Serial.write(txdata, 3);
     Serial.println("Left");
     httpd_resp_set_type(req, "text/html");
@@ -504,7 +490,7 @@ static esp_err_t left_handler(httpd_req_t *req)
 }
 static esp_err_t right_handler(httpd_req_t *req)
 {
-    txdata[1] = Turn_Right;
+    txdata[1] = MotorCommands::Turn_Right;
     Serial.write(txdata, 3);
     Serial.println("Right");
     httpd_resp_set_type(req, "text/html");
@@ -512,7 +498,7 @@ static esp_err_t right_handler(httpd_req_t *req)
 }
 static esp_err_t stop_handler(httpd_req_t *req)
 {
-    txdata[1] = Stop;
+    txdata[1] = MotorCommands::Stop;
     Serial.write(txdata, 3);
     Serial.println("Stop");
     httpd_resp_set_type(req, "text/html");
@@ -536,7 +522,7 @@ static esp_err_t ledoff_handler(httpd_req_t *req)
 //////////////////////////////new/////////////////////////////////
 static esp_err_t leftup_handler(httpd_req_t *req)           // 左上
 {
-    txdata[1] = Top_Left;
+    txdata[1] = MotorCommands::Top_Left;
     Serial.write(txdata, 3);
     Serial.println("leftup");
     httpd_resp_set_type(req, "text/html");
@@ -544,7 +530,7 @@ static esp_err_t leftup_handler(httpd_req_t *req)           // 左上
 }
 static esp_err_t leftdown_handler(httpd_req_t *req)         // 左下
 {
-    txdata[1] = Bottom_Left;
+    txdata[1] = MotorCommands::Bottom_Left;
     Serial.write(txdata, 3);
     Serial.println("leftdown");
     httpd_resp_set_type(req, "text/html");
@@ -552,7 +538,7 @@ static esp_err_t leftdown_handler(httpd_req_t *req)         // 左下
 }
 static esp_err_t rightup_handler(httpd_req_t *req)          // 右上
 {
-    txdata[1] = Top_Right;
+    txdata[1] = MotorCommands::Top_Right;
     Serial.write(txdata, 3);
     Serial.println("rightup");
     httpd_resp_set_type(req, "text/html");
@@ -560,7 +546,7 @@ static esp_err_t rightup_handler(httpd_req_t *req)          // 右上
 }
 static esp_err_t rightdown_handler(httpd_req_t *req)        // 右下
 {
-    txdata[1] = Bottom_Right;
+    txdata[1] = MotorCommands::Bottom_Right;
     Serial.write(txdata, 3);
     Serial.println("rightdown");
     httpd_resp_set_type(req, "text/html");
@@ -568,7 +554,7 @@ static esp_err_t rightdown_handler(httpd_req_t *req)        // 右下
 }
 static esp_err_t clockwise_handler(httpd_req_t *req)        // 顺时针原地旋转
 {
-    txdata[1] = Clockwise;
+    txdata[1] = MotorCommands::Clockwise;
     Serial.write(txdata, 3);
     Serial.println("clockwise");
     httpd_resp_set_type(req, "text/html");

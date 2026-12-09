@@ -2,6 +2,7 @@
 
 #include <stdint.h>
 #include <Arduino.h>
+#include "../http-server/motor_commands.h"
 
 extern const uint8_t Forward;
 extern const uint8_t Backward;

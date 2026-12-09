@@ -12,28 +12,19 @@ namespace {
   const uint8_t DATA_PIN = 8;
   const uint8_t STCP_PIN = 4; 
 
-  // Motor directions
-  const uint8_t LeftUpBack = 128;
-  const uint8_t LeftUpForw = 64;
-  const uint8_t LeftDownForw = 16;
-  const uint8_t LeftDownBack = 32;
-  const uint8_t RightDownBack = 1;
-  const uint8_t RightDownForw = 8;
-  const uint8_t RightUpForw = 4;
-  const uint8_t RightUpBack = 2;
 }
 
-const uint8_t Forward = LeftUpForw | LeftDownForw | RightDownForw | RightUpForw;          // forward
-const uint8_t Backward = LeftUpBack | LeftDownBack | RightDownBack | RightUpBack;         // back
-const uint8_t Turn_Left = LeftUpBack | LeftDownForw | RightUpForw | RightDownBack;        // left translation
-const uint8_t Turn_Right = LeftUpForw | LeftDownBack | RightUpBack | RightDownForw;       // Right translation
-const uint8_t Top_Left = LeftDownForw | RightUpForw;                                      // Upper left mobile
-const uint8_t Bottom_Left = LeftUpBack | RightDownBack;                                   // Lower left mobile
-const uint8_t Top_Right = LeftUpForw | RightDownForw;                                     // Upper right mobile
-const uint8_t Bottom_Right = LeftDownBack | RightUpBack;                                  // The lower right move
-const uint8_t Stop = 0;                                                                   // stop
-const uint8_t ContraClockwise = LeftUpBack | LeftDownBack | RightDownForw | RightUpForw;  // Counterclockwise rotation
-const uint8_t Clockwise = LeftUpForw | LeftDownForw | RightDownBack | RightUpBack;        // Rotate clockwise
+const uint8_t Forward = MotorCommands::Forward;
+const uint8_t Backward = MotorCommands::Backward;
+const uint8_t Turn_Left = MotorCommands::Turn_Left;
+const uint8_t Turn_Right = MotorCommands::Turn_Right;
+const uint8_t Top_Left = MotorCommands::Top_Left;
+const uint8_t Bottom_Left = MotorCommands::Bottom_Left;
+const uint8_t Top_Right = MotorCommands::Top_Right;
+const uint8_t Bottom_Right = MotorCommands::Bottom_Right;
+const uint8_t Stop = MotorCommands::Stop;
+const uint8_t ContraClockwise = MotorCommands::ContraClockwise;
+const uint8_t Clockwise = MotorCommands::Clockwise;
 
 /* Setup motors pins */
 void setupMotors() {
