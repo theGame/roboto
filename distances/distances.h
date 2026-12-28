@@ -6,7 +6,7 @@
 
 class Distances {
 public:
-    uint8_t MIN_SAFE_DISTANCE = 25;
+    static constexpr uint8_t MIN_SAFE_DISTANCE = 25;
 
     uint8_t right;
     uint8_t right45;
