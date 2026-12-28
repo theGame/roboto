@@ -4,8 +4,9 @@
 #include "../ultrasonic-sensor/ultrasonic-sensor.h"
 #include <Arduino.h>
 
-struct Distances {
-    static constexpr uint8_t MIN_SAFE_DISTANCE = 25;
+class Distances {
+public:
+    uint8_t MIN_SAFE_DISTANCE = 25;
 
     uint8_t right;
     uint8_t right45;

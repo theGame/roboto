@@ -1,6 +1,6 @@
 #include "distances.h"
 
-Distances distances = {0};
+Distances distances;
 
 bool Distances::isSafe(uint8_t distance) const {
     return distance > MIN_SAFE_DISTANCE;
