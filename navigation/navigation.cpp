@@ -5,7 +5,7 @@ Navigation navigation;
 
 DirectionType Navigation::decideDirection(const Distances& distances) {
     // Use structured binding to unpack the distances into individual variables
-    auto& [left, left45, front, right45, right] = distances;
+    const auto& [right, right45, front, left45, left] = distances;
 
     // Prefer going straight if there is enough space.
     if (distances.isSafe(front)) {
