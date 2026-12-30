@@ -16,7 +16,7 @@ class Navigation {
 
     // Begins tracking a turn towards directionType using the current yaw as the
     // starting point, unless a turn is already in progress.
-    void startRotationIfNeeded(DirectionType directionType);
+    void startRotationIfNeeded(const DirectionType& directionType);
 
     // The direction chosen when the current rotation started. Reused every
     // tick of that rotation so the target can't drift or get overridden

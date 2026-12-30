@@ -41,7 +41,7 @@ void avoidObstacles() {
     // Track the distance in front of the car using a Kalman filter while driving.
     distances.front = getFilteredDistance();    
     
-    if (distances.canGoForward()) {
+    if (distances.isSafe(distances.front)) {
         Serial.println("FORWARD"); 
         navigation.drive(DirectionType::FRONT);
     } else {

@@ -4,8 +4,12 @@
 Navigation navigation;
 
 DirectionType Navigation::decideDirection(const Distances& distances) {
+    // Use structured binding to unpack the distances into individual variables
+    auto& [left, left45, front, right45, right] = distances;
+
     // Prefer going straight if there is enough space.
-    if (distances.canGoForward()) {
+    if (distances.isSafe(front)) {
+        Serial.println("FRONT");
         return DirectionType::FRONT;
     }
 
@@ -15,29 +19,34 @@ DirectionType Navigation::decideDirection(const Distances& distances) {
     // Front is blocked.
     // Find the best available direction.
     // Check from right to left.
-    if (distances.canGoRight() && distances.right > maxDistance) {
+    if (distances.isSafe(right) && right > maxDistance) {
         maxDistance = distances.right;
         bestDirection = DirectionType::RIGHT;
+        Serial.println("RIGHT");
     }
 
-    if (distances.canGoRight45() && distances.right45 > maxDistance) {
+    if (distances.isSafe(right45) && right45 > maxDistance) {
         maxDistance = distances.right45;
         bestDirection = DirectionType::RIGHT45;
+        Serial.println("RIGHT45");
     }
 
-    if (distances.canGoLeft45() && distances.left45 > maxDistance) {
+    if (distances.isSafe(left45) && left45 > maxDistance) {
         maxDistance = distances.left45;
         bestDirection = DirectionType::LEFT45;
+        Serial.println("LEFT45");
     }
 
-    if (distances.canGoLeft() && distances.left > maxDistance) {
+    if (distances.isSafe(left) && left > maxDistance) {
         maxDistance = distances.left;
         bestDirection = DirectionType::LEFT;
+        Serial.println("LEFT");
     }
 
     // Nothing is safe.
     if (maxDistance <= distances.MIN_SAFE_DISTANCE) {
         bestDirection = DirectionType::BACK;
+        Serial.println("BACK");
     }
 
     return bestDirection;
@@ -92,7 +101,7 @@ void Navigation::drive(DirectionType directionType) {
     }
 }
 
-void Navigation::startRotationIfNeeded(DirectionType directionType) {
+void Navigation::startRotationIfNeeded(const DirectionType& directionType) {
     if (!direction.isRotationInProcess()) {
         activeRotationDirection = directionType;
 

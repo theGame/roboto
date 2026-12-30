@@ -6,26 +6,6 @@ bool Distances::isSafe(uint8_t distance) const {
     return distance > MIN_SAFE_DISTANCE;
 }
 
-bool Distances::canGoLeft() const {
-    return isSafe(left);
-}
-
-bool Distances::canGoLeft45() const {
-    return isSafe(left45);
-}
-
-bool Distances::canGoForward() const {
-    return isSafe(front);
-}
-
-bool Distances::canGoRight45() const {
-    return isSafe(right45);
-}
-
-bool Distances::canGoRight() const {
-    return isSafe(right);
-}
-
 void Distances::print() const {
     Serial.print("left: " + String(left));
     Serial.print(" | left45: " + String(left45));

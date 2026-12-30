@@ -16,12 +16,6 @@ public:
 
     bool isSafe(uint8_t distance) const;
 
-    bool canGoLeft() const;
-    bool canGoLeft45() const;
-    bool canGoForward() const;
-    bool canGoRight45() const;
-    bool canGoRight() const;
-
     void print() const;
 
     void scan();
